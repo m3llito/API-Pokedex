@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PokéPortal — Tipo Psíquico</title>
+  <link rel="stylesheet" href="../css/global.css" />
+  <link rel="stylesheet" href="../css/style.css" />
+  <link rel="stylesheet" href="../css/catalogo.css" />
+</head>
+<body>
+  <header class="cabecalho">
+    <a href="../index.html" class="logo">
+      <img src="../img/logo.png" alt="Logo PokéPortal" />
+      <span>PokéPortal</span>
+    </a>
+
+    <nav class="menu" aria-label="Navegação principal">
+      <ul>
+        <li><a href="../index.html">Início</a></li>
+        <li><a href="sombrio.html" class="link-sombrio">Sombrio</a></li>
+        <li><a href="psiquico.html" class="link-psiquico">Psíquico</a></li>
+        <li><a href="eletrico.html" class="link-eletrico">Elétrico</a></li>
+        <li><a href="fada.html" class="link-fada">Fada</a></li>
+        <li><a href="equipe.html">Equipe</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <!-- 1. CATÁLOGO (SÓ FADA) -->
+    <section id="sec-catalogo" aria-labelledby="titulo-pokedex">
+      <div class="topo-catalogo">
+        <a href="../index.html" class="btn-voltar-inicio">← Voltar</a>
+        <h1 id="titulo-pokedex">Pokédex — Tipo Psíquico</h1>
+      </div>
+
+      <div id="grade-cards">
+        <article data-pokemon="Hypno">
+          <img src="" alt="Hypno" />
+          <h2>Hypno</h2>
+          <p>#097</p>
+          <div><span>Psíquico</span></div>
+          <div class="acoes-card">
+            <button type="button" class="btn-som-card" data-pokemon="Hypno">
+              🔊 Som
+            </button>
+            <button type="button" class="btn-detalhes" data-pokemon="Hypno">
+              <span>i</span> Ver detalhes
+            </button>
+          </div>
+        </article>
+
+        <article data-pokemon="Espeon">
+          <img src="" alt="Espeon" />
+          <h2>Espeon</h2>
+          <p>#196</p>
+          <div><span>Psíquico</span><span>Fada</span></div>
+          <div class="acoes-card">
+            <button type="button" class="btn-som-card" data-pokemon="Espeon">
+              🔊 Som
+            </button>
+            <button type="button" class="btn-detalhes" data-pokemon="Espeon">
+              <span>i</span> Ver detalhes
+            </button>
+          </div>
+        </article>
+
+        <article data-pokemon="Kadabra">
+          <img src="" alt="Kadabra" />
+          <h2>Kadabra</h2>
+          <p>#064</p>
+          <div><span>Psíquico</span></div>
+          <div class="acoes-card">
+            <button type="button" class="btn-som-card" data-pokemon="Kadabra">
+              🔊 Som
+            </button>
+            <button type="button" class="btn-detalhes" data-pokemon="Kadabra">
+              <span>i</span> Ver detalhes
+            </button>
+          </div>
+        </article>
+
+        <article data-pokemon="Mew">
+          <img src="" alt="Mew" />
+          <h2>Mew</h2>
+          <p>#151</p>
+          <div><span>Psíquico</span></div>
+          <div class="acoes-card">
+            <button type="button" class="btn-som-card" data-pokemon="Mew">
+              🔊 Som
+            </button>
+            <button type="button" class="btn-detalhes" data-pokemon="Mew">
+              <span>i</span> Ver detalhes
+            </button>
+          </div>
+        </article>
+
+        <article data-pokemon="Wobbuffet">
+          <img src="" alt="Wobbuffet" />
+          <h2>Wobbuffet</h2>
+          <p>#202</p>
+          <div><span>Psíquico</span></div>
+          <div class="acoes-card">
+            <button type="button" class="btn-som-card" data-pokemon="Wobbuffet">
+              🔊 Som
+            </button>
+            <button type="button" class="btn-detalhes" data-pokemon="Wobbuffet">
+              <span>i</span> Ver detalhes
+            </button>
+          </div>
+        </article>
+
+        <article data-pokemon="Slowpoke">
+          <img src="" alt="Slowpoke" />
+          <h2>Slowpoke</h2>
+          <p>#079</p>
+          <div><span>Água</span><span>Psíquico</span></div>
+          <div class="acoes-card">
+            <button type="button" class="btn-som-card" data-pokemon="Slowpoke">
+              🔊 Som
+            </button>
+            <button type="button" class="btn-detalhes" data-pokemon="Slowpoke">
+              <span>i</span> Ver detalhes
+            </button>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 2. DETALHES (controlado pelo JS) -->
+    <section id="sec-detalhes" hidden aria-labelledby="detalhe-nome">
+      <div>
+        <img id="detalhe-img" src="" alt="Ilustração do Pokémon" />
+        <div class="acoes-detalhe">
+          <button type="button" id="btn-som">🔊 Ouvir som</button>
+          <button type="button" id="btn-shiny" aria-pressed="false">✨ Shiny</button>
+        </div>
+      </div>
+
+      <div>
+        <h2 id="detalhe-nome">Nome do Pokémon</h2>
+        <p id="detalhe-numero">Nº 000</p>
+        <div id="detalhe-tipos"></div>
+
+        <h3>Descrição</h3>
+        <p id="detalhe-descricao"></p>
+
+        <h3>Atributos</h3>
+        <div>
+          <span>HP</span>
+          <progress id="stat-hp" value="50" max="150"></progress>
+        </div>
+        <div>
+          <span>Ataque</span>
+          <progress id="stat-atk" value="50" max="150"></progress>
+        </div>
+        <div>
+          <span>Defesa</span>
+          <progress id="stat-def" value="50" max="150"></progress>
+        </div>
+        <div>
+          <span>Velocidade</span>
+          <progress id="stat-spd" value="50" max="150"></progress>
+        </div>
+      </div>
+
+      <div>
+        <h3>Habilidades e Movimentos</h3>
+        <ul id="detalhe-lista"></ul>
+      </div>
+
+      <button type="button" id="btn-voltar">← Voltar para Tipo Psíquico</button>
+    </section>
+  </main>
+
+  <script src="../script/pokeApi.js"></script>
+  <script src="../script/detalhes.js"></script>
+  <script src="../script/catalogo.js"></script>
+</body>
+</html>

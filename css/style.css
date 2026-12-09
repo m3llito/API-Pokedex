@@ -203,6 +203,315 @@
     box-shadow: 0 0 25px rgba(244, 114, 182, 0.35);
 }
 
+/* ========================================= */
+/* CATÁLOGO POR TIPO & DETALHES              */
+/* ========================================= */
+
+.topo-catalogo {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1rem;
+    padding: 2.5rem 8% 0;
+    max-width: 75rem;
+    margin: 0 auto;
+}
+
+.btn-voltar-inicio {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background-color: var(--cor-card);
+    color: var(--cor-texto);
+    text-decoration: none;
+    border: 1.5px solid var(--cor-borda);
+    border-radius: 0.5rem;
+    padding: 0.55rem 1.1rem;
+    font-size: 0.9rem;
+    font-weight: 600;
+    transition: transform 0.25s ease, border-color 0.25s ease, color 0.25s ease;
+}
+
+.btn-voltar-inicio:hover {
+    transform: translateX(-3px);
+    border-color: var(--cor-fada);
+    color: var(--cor-fada);
+}
+
+#sec-catalogo {
+    padding: 1.5rem 8% 4rem;
+    max-width: 75rem;
+    margin: 0 auto;
+}
+
+#titulo-pokedex {
+    font-size: 2.5rem;
+    font-weight: 700;
+    margin-bottom: 2rem;
+    color: var(--cor-texto);
+}
+
+#grade-cards {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 2rem;
+}
+
+#grade-cards article {
+    background-color: var(--cor-card);
+    border: 2px solid var(--cor-fada);
+    border-radius: 1rem;
+    padding: 2rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 0.9rem;
+    transition: transform 0.3s ease,
+                box-shadow 0.3s ease,
+                background-color 0.3s ease;
+}
+
+#grade-cards article:hover {
+    transform: translateY(-6px);
+    background-color: #451b32;
+    box-shadow: 0 0 25px rgba(244, 114, 182, 0.35);
+}
+
+#grade-cards article img {
+    width: 7.5rem;
+    height: 7.5rem;
+    object-fit: contain;
+    margin: 0 auto;
+    transition: transform 0.3s ease;
+}
+
+#grade-cards article:hover img {
+    transform: scale(1.1);
+}
+
+#grade-cards article h2 {
+    font-size: 1.65rem;
+    font-weight: 700;
+    color: var(--cor-fada);
+}
+
+#grade-cards article > p {
+    font-size: 1rem;
+    color: var(--cor-texto-secundario);
+    transition: color 0.3s ease;
+}
+
+#grade-cards article:hover > p {
+    color: var(--cor-texto);
+}
+
+#grade-cards article > div:not(.acoes-card) {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.5rem;
+}
+
+#grade-cards article > div:not(.acoes-card) span {
+    background-color: transparent;
+    border: 1px solid var(--cor-borda);
+    border-radius: 999px;
+    padding: 0.25rem 0.75rem;
+    font-size: 0.85rem;
+    color: var(--cor-texto-secundario);
+}
+
+.acoes-card {
+    margin-top: auto;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.5rem;
+}
+
+.btn-som-card,
+.btn-detalhes {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    background-color: transparent;
+    color: var(--cor-texto);
+    border: 1.5px solid var(--cor-borda);
+    border-radius: 0.5rem;
+    padding: 0.55rem 1rem;
+    font-size: 0.88rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform 0.25s ease, border-color 0.25s ease, background-color 0.25s ease;
+}
+
+.btn-som-card:hover,
+.btn-detalhes:hover {
+    transform: translateY(-2px);
+    border-color: var(--cor-fada);
+    background-color: rgba(244, 114, 182, 0.12);
+}
+
+#sec-detalhes {
+    padding: 3rem 8% 4rem;
+    max-width: 75rem;
+    margin: 0 auto;
+}
+
+#sec-detalhes > div:nth-of-type(1) {
+    background-color: var(--cor-card);
+    border: 2px solid var(--cor-fada);
+    border-radius: 1rem;
+    padding: 2rem;
+    margin-bottom: 2rem;
+    text-align: center;
+}
+
+#detalhe-img {
+    max-width: 18rem;
+    margin: 0 auto;
+}
+
+.acoes-detalhe {
+    margin-top: 1.25rem;
+    display: flex;
+    justify-content: center;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+}
+
+#btn-som,
+#btn-shiny {
+    background-color: var(--cor-fundo);
+    color: var(--cor-texto);
+    border: 1.5px solid var(--cor-borda);
+    border-radius: 0.5rem;
+    padding: 0.55rem 1rem;
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
+}
+
+#btn-som:hover,
+#btn-shiny:hover {
+    transform: translateY(-2px);
+    border-color: var(--cor-fada);
+}
+
+#btn-shiny[aria-pressed="true"] {
+    border-color: var(--cor-fada);
+    background-color: rgba(244, 114, 182, 0.18);
+    color: var(--cor-fada);
+}
+
+#sec-detalhes > div:nth-of-type(2) {
+    background-color: var(--cor-card);
+    border: 2px solid var(--cor-borda);
+    border-radius: 1rem;
+    padding: 2rem;
+    margin-bottom: 2rem;
+}
+
+#detalhe-nome {
+    font-size: 2.25rem;
+    color: var(--cor-fada);
+    margin-bottom: 0.25rem;
+}
+
+#detalhe-numero {
+    color: var(--cor-texto-secundario);
+    margin-bottom: 1rem;
+}
+
+#detalhe-tipos {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-bottom: 1.5rem;
+}
+
+#detalhe-tipos span {
+    background-color: transparent;
+    border: 1px solid var(--cor-borda);
+    border-radius: 999px;
+    padding: 0.25rem 0.75rem;
+    font-size: 0.85rem;
+    color: var(--cor-texto-secundario);
+}
+
+#sec-detalhes h3 {
+    font-size: 1.35rem;
+    margin-top: 1.5rem;
+    margin-bottom: 0.75rem;
+    color: var(--cor-texto);
+}
+
+#detalhe-descricao {
+    color: var(--cor-texto-secundario);
+    font-size: 1.05rem;
+    line-height: 1.8;
+}
+
+#sec-detalhes > div:nth-of-type(2) > div:has(progress) {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 0.75rem;
+    max-width: 30rem;
+}
+
+#sec-detalhes > div:nth-of-type(2) > div:has(progress) span {
+    min-width: 6.5rem;
+    color: var(--cor-texto-secundario);
+}
+
+#sec-detalhes progress {
+    flex: 1;
+    height: 0.75rem;
+}
+
+#sec-detalhes > div:nth-of-type(3) {
+    background-color: var(--cor-card);
+    border: 2px solid var(--cor-borda);
+    border-radius: 1rem;
+    padding: 2rem;
+    margin-bottom: 2rem;
+}
+
+#detalhe-lista {
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.75rem;
+}
+
+#detalhe-lista li {
+    background-color: var(--cor-fundo);
+    border: 1px solid var(--cor-borda);
+    border-radius: 0.5rem;
+    padding: 0.75rem 1rem;
+    color: var(--cor-texto-secundario);
+}
+
+#btn-voltar {
+    background-color: var(--cor-eletrico);
+    color: var(--cor-fundo);
+    border: none;
+    border-radius: 0.5rem;
+    padding: 0.875rem 1.75rem;
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+#btn-voltar:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 5px 20px rgba(250, 204, 21, 0.3);
+}
+
 /* Sobre o projeto */
 
 .sobre-projeto {
@@ -252,11 +561,124 @@
     color: var(--cor-texto-secundario);
 }
 
+/* ========================================= */
+/* PÁGINA DA EQUIPE                          */
+/* ========================================= */
+
+.apresentacao-equipe {
+    padding: 4rem 8% 2rem;
+    text-align: center;
+}
+
+.apresentacao-equipe h1 {
+    font-size: 3rem;
+    margin-bottom: 1rem;
+    color: var(--cor-texto);
+}
+
+.apresentacao-equipe p {
+    font-size: 1.125rem;
+    color: var(--cor-texto-secundario);
+    max-width: 45rem;
+    margin: 0 auto;
+}
+
+.secao-equipe {
+    padding: 3rem 8%;
+}
+
+.secao-equipe h2 {
+    font-size: 2rem;
+    text-align: center;
+    margin-bottom: 3rem;
+}
+
+.container-equipe {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 2rem;
+    max-width: 75rem;
+    margin: 0 auto;
+}
+
+.card-integrante {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+
+    background-color: var(--cor-card);
+    border: 2px solid var(--cor-borda);
+    border-radius: 1rem;
+
+    padding: 1.5rem;
+    min-height: 180px;
+
+    transition: transform 0.3s ease,
+                border-color 0.3s ease,
+                box-shadow 0.3s ease;
+}
+
+.foto-integrante {
+    width: 110px;
+    height: 110px;
+
+    border-radius: 50%;
+    object-fit: cover;
+
+    border: 3px solid var(--cor-borda);
+    background-color: var(--cor-cabecalho);
+
+    flex-shrink: 0;
+
+    transition: border-color 0.3s ease;
+}
+
+.info-integrante {
+    flex: 1;
+    min-width: 0;
+}
+
+.info-integrante h3 {
+    font-size: 1.25rem;
+    color: var(--cor-texto);
+    margin-bottom: 0.25rem;
+    overflow-wrap: break-word;
+}
+
+.info-integrante span {
+    display: block;
+    font-size: 0.875rem;
+    color: var(--cor-eletrico);
+    margin-bottom: 0.75rem;
+}
+
+.info-integrante p {
+    font-size: 0.95rem;
+    color: var(--cor-texto-secundario);
+    line-height: 1.6;
+}
+
+.card-integrante:hover {
+    transform: translateY(-5px);
+    border-color: var(--cor-eletrico);
+    box-shadow: 0 0 20px rgba(250, 204, 21, 0.15);
+}
+
+.card-integrante:hover .foto-integrante {
+    border-color: var(--cor-eletrico);
+}
+
 /* Acessibilidade */
 
-.botao-explorar:focus-visible {
+.botao-explorar:focus-visible,
+.btn-som-card:focus-visible,
+.btn-detalhes:focus-visible,
+.btn-voltar-inicio:focus-visible,
+#btn-som:focus-visible,
+#btn-shiny:focus-visible,
+#btn-voltar:focus-visible {
     outline: 2px solid var(--cor-texto);
-    outline-offset: 5px;
+    outline-offset: 4px;
 }
 
 .card a:focus-visible {
@@ -264,7 +686,16 @@
     outline-offset: -5px;
 }
 
-/* Tablets */
+/* Responsividade - Tablets */
+
+@media (max-width: 900px) {
+
+    .container-equipe {
+        grid-template-columns: 1fr;
+        max-width: 40rem;
+    }
+
+}
 
 @media (max-width: 768px) {
 
@@ -304,13 +735,35 @@
         height: 6rem;
     }
 
+    .topo-catalogo {
+        padding: 2rem 6% 0;
+    }
+
+    #sec-catalogo,
+    #sec-detalhes {
+        padding: 1.5rem 6% 3rem;
+    }
+
+    #titulo-pokedex {
+        font-size: 2.25rem;
+    }
+
+    #grade-cards {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 1.5rem;
+    }
+
+    #detalhe-lista {
+        grid-template-columns: 1fr;
+    }
+
     .sobre-projeto {
         padding: 3rem 6%;
     }
 
 }
 
-/* Celulares */
+/* Responsividade - Celulares */
 
 @media (max-width: 480px) {
 
@@ -349,12 +802,69 @@
         font-size: 1.5rem;
     }
 
+    #titulo-pokedex {
+        font-size: 1.85rem;
+    }
+
+    #grade-cards {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+    }
+
+    #grade-cards article {
+        padding: 1.5rem 1rem;
+    }
+
+    #grade-cards article img {
+        width: 6rem;
+        height: 6rem;
+    }
+
+    #grade-cards article h2 {
+        font-size: 1.35rem;
+    }
+
     .sobre-projeto h2 {
         font-size: 1.75rem;
     }
 
     .sobre-projeto p {
         font-size: 1rem;
+    }
+
+    .apresentacao-equipe {
+        padding: 3rem 6% 1rem;
+    }
+
+    .apresentacao-equipe h1 {
+        font-size: 2rem;
+    }
+
+    .secao-equipe {
+        padding: 2rem 6%;
+    }
+
+    .secao-equipe h2 {
+        font-size: 1.5rem;
+    }
+
+    .card-integrante {
+        padding: 1rem;
+        gap: 1rem;
+        min-height: 140px;
+    }
+
+    .foto-integrante {
+        width: 80px;
+        height: 80px;
+    }
+
+    .info-integrante h3 {
+        font-size: 1rem;
+    }
+
+    .info-integrante p {
+        font-size: 0.875rem;
     }
 
 }
@@ -366,13 +876,33 @@
     .card,
     .card img,
     .card p,
-    .botao-explorar {
+    .botao-explorar,
+    #grade-cards article,
+    #grade-cards article img,
+    #grade-cards article > p,
+    .btn-som-card,
+    .btn-detalhes,
+    .btn-voltar-inicio,
+    #btn-som,
+    #btn-shiny,
+    #btn-voltar,
+    .card-integrante,
+    .foto-integrante {
         transition: none;
     }
 
     .card:hover,
     .card:hover img,
-    .botao-explorar:hover {
+    .botao-explorar:hover,
+    #grade-cards article:hover,
+    #grade-cards article:hover img,
+    .btn-som-card:hover,
+    .btn-detalhes:hover,
+    .btn-voltar-inicio:hover,
+    #btn-som:hover,
+    #btn-shiny:hover,
+    #btn-voltar:hover,
+    .card-integrante:hover {
         transform: none;
     }
 
