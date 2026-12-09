@@ -1,0 +1,379 @@
+/* Apresentação */
+
+.apresentacao {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 2.5rem;
+    padding: 4rem 8%;
+}
+
+/* Texto da apresentação */
+
+.texto-apresentacao {
+    flex: 1;
+    min-width: 0;
+}
+
+.texto-apresentacao h1 {
+    font-size: 3rem;
+    font-weight: 700;
+    line-height: 1.2;
+    margin-bottom: 1.5rem;
+    color: var(--cor-texto);
+}
+
+.texto-apresentacao p {
+    font-size: 1.125rem;
+    color: var(--cor-texto-secundario);
+    line-height: 1.8;
+    margin-bottom: 2rem;
+    max-width: 32rem;
+}
+
+/* Imagem principal */
+
+.imagem-apresentacao {
+    flex: 1;
+    min-width: 0;
+}
+
+.imagem-apresentacao img {
+    width: 100%;
+    max-width: 35rem;
+    height: auto;
+    margin: 0 auto;
+}
+
+/* Botão explorar */
+
+.botao-explorar {
+    display: inline-block;
+    background-color: var(--cor-eletrico);
+    color: var(--cor-fundo);
+    text-decoration: none;
+    padding: 0.875rem 2rem;
+    border-radius: 0.5rem;
+    font-size: 1rem;
+    font-weight: 700;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.botao-explorar:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 5px 20px rgba(250, 204, 21, 0.3);
+}
+
+/* Categorias */
+
+.categorias {
+    padding: 4rem 8%;
+    text-align: center;
+}
+
+.categorias h2 {
+    font-size: 2.25rem;
+    margin-bottom: 3rem;
+    color: var(--cor-texto);
+}
+
+/* Grid dos cards */
+
+.container-cards {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 2rem;
+    max-width: 75rem;
+    margin: 0 auto;
+}
+
+/* Cards */
+
+.card {
+    background-color: var(--cor-card);
+    border: 2px solid var(--cor-borda);
+    border-radius: 1rem;
+    overflow: hidden;
+    transition: transform 0.3s ease,
+                box-shadow 0.3s ease,
+                background-color 0.3s ease;
+}
+
+.card a {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+    padding: 2.5rem;
+    height: 100%;
+    text-decoration: none;
+    color: var(--cor-texto);
+}
+
+.card img {
+    width: 7.5rem;
+    height: 7.5rem;
+    object-fit: contain;
+    transition: transform 0.3s ease;
+}
+
+.card h3 {
+    font-size: 1.75rem;
+    font-weight: 700;
+}
+
+.card p {
+    font-size: 1rem;
+    color: var(--cor-texto-secundario);
+    transition: color 0.3s ease;
+}
+
+/* Efeitos dos cards */
+
+.card:hover {
+    transform: translateY(-6px);
+}
+
+.card:hover img {
+    transform: scale(1.1);
+}
+
+.card:hover p {
+    color: var(--cor-texto);
+}
+
+/* Sombrio */
+
+.sombrio {
+    border-color: var(--cor-sombrio);
+}
+
+.sombrio h3 {
+    color: #b8b8b8;
+}
+
+.sombrio:hover {
+    background-color: #353535;
+    box-shadow: 0 0 25px rgba(133, 133, 133, 0.35);
+}
+
+/* Psíquico */
+
+.psiquico {
+    border-color: var(--cor-psiquico);
+}
+
+.psiquico h3 {
+    color: #c084fc;
+}
+
+.psiquico:hover {
+    background-color: #321548;
+    box-shadow: 0 0 25px rgba(168, 85, 247, 0.35);
+}
+
+/* Elétrico */
+
+.eletrico {
+    border-color: var(--cor-eletrico);
+}
+
+.eletrico h3 {
+    color: var(--cor-eletrico);
+}
+
+.eletrico:hover {
+    background-color: #403510;
+    box-shadow: 0 0 25px rgba(250, 204, 21, 0.35);
+}
+
+/* Fada */
+
+.fada {
+    border-color: var(--cor-fada);
+}
+
+.fada h3 {
+    color: var(--cor-fada);
+}
+
+.fada:hover {
+    background-color: #451b32;
+    box-shadow: 0 0 25px rgba(244, 114, 182, 0.35);
+}
+
+/* Sobre o projeto */
+
+.sobre-projeto {
+    padding: 5rem 8%;
+    text-align: center;
+}
+
+.sobre-projeto h2 {
+    font-size: 2.25rem;
+    margin-bottom: 2rem;
+}
+
+.sobre-projeto p {
+    max-width: 55rem;
+    margin: 0 auto 1.5rem;
+    font-size: 1.125rem;
+    line-height: 1.8;
+    color: var(--cor-texto-secundario);
+}
+
+.sobre-projeto h3 {
+    font-size: 1.5rem;
+    margin-top: 3rem;
+    margin-bottom: 1.5rem;
+}
+
+.sobre-projeto strong {
+    color: var(--cor-texto);
+}
+
+/* Tecnologias */
+
+.tecnologias {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    list-style: none;
+    max-width: 45rem;
+    margin: 0 auto;
+}
+
+.tecnologias li {
+    background-color: var(--cor-card);
+    border: 1px solid var(--cor-borda);
+    border-radius: 0.5rem;
+    padding: 1rem;
+    color: var(--cor-texto-secundario);
+}
+
+/* Acessibilidade */
+
+.botao-explorar:focus-visible {
+    outline: 2px solid var(--cor-texto);
+    outline-offset: 5px;
+}
+
+.card a:focus-visible {
+    outline: 3px solid var(--cor-texto);
+    outline-offset: -5px;
+}
+
+/* Tablets */
+
+@media (max-width: 768px) {
+
+    .apresentacao {
+        flex-direction: column;
+        text-align: center;
+        padding: 3rem 6%;
+        gap: 1.5rem;
+    }
+
+    .texto-apresentacao h1 {
+        font-size: 2.5rem;
+    }
+
+    .texto-apresentacao p {
+        font-size: 1rem;
+    }
+
+    .imagem-apresentacao img {
+        max-width: 28rem;
+    }
+
+    .categorias {
+        padding: 3rem 6%;
+    }
+
+    .container-cards {
+        gap: 1.5rem;
+    }
+
+    .card a {
+        padding: 1.5rem;
+    }
+
+    .card img {
+        width: 6rem;
+        height: 6rem;
+    }
+
+    .sobre-projeto {
+        padding: 3rem 6%;
+    }
+
+}
+
+/* Celulares */
+
+@media (max-width: 480px) {
+
+    .texto-apresentacao h1 {
+        font-size: 2rem;
+    }
+
+    .texto-apresentacao p {
+        font-size: 1rem;
+    }
+
+    .botao-explorar {
+        padding: 0.75rem 1.5rem;
+    }
+
+    .categorias h2 {
+        font-size: 1.75rem;
+        margin-bottom: 2rem;
+    }
+
+    .container-cards {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+    }
+
+    .card a {
+        padding: 2rem 1rem;
+    }
+
+    .card img {
+        width: 6rem;
+        height: 6rem;
+    }
+
+    .card h3 {
+        font-size: 1.5rem;
+    }
+
+    .sobre-projeto h2 {
+        font-size: 1.75rem;
+    }
+
+    .sobre-projeto p {
+        font-size: 1rem;
+    }
+
+}
+
+/* Redução de movimento */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .card,
+    .card img,
+    .card p,
+    .botao-explorar {
+        transition: none;
+    }
+
+    .card:hover,
+    .card:hover img,
+    .botao-explorar:hover {
+        transform: none;
+    }
+
+}
