@@ -907,3 +907,237 @@
     }
 
 }
+
+/* ========================================= */
+/* PÁGINA DA EQUIPE                          */
+/* ========================================= */
+
+/* Apresentação da equipe */
+
+.apresentacao-equipe {
+    padding: 4rem 8% 2rem;
+    text-align: center;
+}
+
+.apresentacao-equipe h1 {
+    font-size: 3rem;
+    margin-bottom: 1rem;
+    color: var(--cor-texto);
+}
+
+.apresentacao-equipe p {
+    font-size: 1.125rem;
+    color: var(--cor-texto-secundario);
+    max-width: 45rem;
+    margin: 0 auto;
+}
+
+/* Seção de integrantes */
+
+.secao-equipe {
+    padding: 3rem 8%;
+}
+
+.secao-equipe h2 {
+    font-size: 2rem;
+    text-align: center;
+    margin-bottom: 3rem;
+}
+
+/* Grid dos integrantes */
+
+.container-equipe {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 2rem;
+    max-width: 75rem;
+    margin: 0 auto;
+}
+
+/* Card do integrante */
+
+.card-integrante {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+
+    background-color: var(--cor-card);
+    border: 2px solid var(--cor-borda);
+    border-radius: 1rem;
+
+    padding: 1.5rem;
+    min-height: 180px;
+
+    transition: transform 0.3s ease,
+                border-color 0.3s ease,
+                box-shadow 0.3s ease;
+}
+
+/* Foto circular */
+
+.foto-integrante {
+    width: 110px;
+    height: 110px;
+
+    border-radius: 50%;
+    object-fit: cover;
+
+    border: 3px solid var(--cor-borda);
+    background-color: var(--cor-cabecalho);
+
+    flex-shrink: 0;
+
+    transition: border-color 0.3s ease;
+}
+
+/* Informações do integrante */
+
+.info-integrante {
+    flex: 1;
+    min-width: 0;
+}
+
+.info-integrante h3 {
+    font-size: 1.25rem;
+    color: var(--cor-texto);
+    margin-bottom: 0.25rem;
+    overflow-wrap: break-word;
+}
+
+.info-integrante span {
+    display: block;
+    font-size: 0.875rem;
+    color: var(--cor-eletrico);
+    margin-bottom: 0.75rem;
+}
+
+.info-integrante p {
+    font-size: 0.95rem;
+    color: var(--cor-texto-secundario);
+    line-height: 1.6;
+}
+
+/* Efeitos ao passar o mouse */
+
+.card-integrante:hover {
+    transform: translateY(-5px);
+    border-color: var(--cor-eletrico);
+    box-shadow: 0 0 20px rgba(250, 204, 21, 0.15);
+}
+
+.card-integrante:hover .foto-integrante {
+    border-color: var(--cor-eletrico);
+}
+
+/* Responsividade - Tablets */
+
+@media (max-width: 900px) {
+
+    .container-equipe {
+        grid-template-columns: 1fr;
+        max-width: 40rem;
+    }
+
+}
+
+/* Responsividade - Celulares */
+
+@media (max-width: 480px) {
+
+    .apresentacao-equipe {
+        padding: 3rem 6% 1rem;
+    }
+
+    .apresentacao-equipe h1 {
+        font-size: 2rem;
+    }
+
+    .secao-equipe {
+        padding: 2rem 6%;
+    }
+
+    .secao-equipe h2 {
+        font-size: 1.5rem;
+    }
+
+    .card-integrante {
+        padding: 1rem;
+        gap: 1rem;
+        min-height: 140px;
+    }
+
+    .foto-integrante {
+        width: 80px;
+        height: 80px;
+    }
+
+    .info-integrante h3 {
+        font-size: 1rem;
+    }
+
+    .info-integrante p {
+        font-size: 0.875rem;
+    }
+
+}
+
+/* Redução de movimento */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .card-integrante,
+    .foto-integrante {
+        transition: none;
+    }
+
+    .card-integrante:hover {
+        transform: none;
+    }
+
+}
+
+/* Botão GitHub dos integrantes */
+
+.github-integrante {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+
+    margin-top: 12px;
+    padding: 8px 18px;
+
+    background-color: var(--cor-cabecalho);
+    color: var(--cor-texto);
+
+    border: 1px solid var(--cor-borda);
+    border-radius: 8px;
+
+    font-size: 0.875rem;
+    font-weight: 600;
+    text-decoration: none;
+
+    transition: background-color 0.3s ease,
+                color 0.3s ease,
+                border-color 0.3s ease,
+                box-shadow 0.3s ease,
+                transform 0.3s ease;
+}
+
+/* Efeito hover */
+
+.github-integrante:hover {
+    background-color: var(--cor-eletrico);
+    color: var(--cor-fundo);
+    border-color: var(--cor-eletrico);
+
+    transform: translateY(-3px);
+    box-shadow: 0 0 15px rgba(250, 204, 21, 0.3);
+}
+
+/* Acessibilidade */
+
+.github-integrante:focus-visible {
+    outline: 2px solid var(--cor-eletrico);
+    outline-offset: 4px;
+}
