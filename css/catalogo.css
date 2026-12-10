@@ -720,3 +720,37 @@
         transform: none;
     }
 }
+/* Troca de Pokémon nas quatro páginas */
+#sec-catalogo[data-tipo="fada"] { --destaque: var(--cor-fada); }
+#sec-catalogo[data-tipo="eletrico"] { --destaque: var(--cor-eletrico); }
+#sec-catalogo[data-tipo="psiquico"] { --destaque: var(--cor-psiquico); }
+#sec-catalogo[data-tipo="sombrio"] { --destaque: var(--cor-sombrio); }
+
+#grade-cards article h2 { overflow-wrap: anywhere; }
+
+#btn-outros {
+    display: block;
+    margin: 2rem auto 0;
+    padding: 0.85rem 1.5rem;
+    border: 2px solid var(--destaque);
+    border-radius: 0.75rem;
+    background: var(--cor-card);
+    color: var(--cor-texto);
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+#btn-outros:hover, #btn-outros:focus-visible {
+    background: var(--destaque);
+    color: #080808;
+}
+
+#btn-outros:disabled { opacity: 0.65; cursor: wait; }
+
+#aviso-catalogo {
+    margin-top: 0.75rem;
+    text-align: center;
+    font-size: 0.9rem;
+    color: var(--cor-texto-secundario);
+}

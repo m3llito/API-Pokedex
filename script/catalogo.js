@@ -160,142 +160,146 @@
     return "fada";
   }
 
-  let tipoAtual = "fada";
-  let listaPokemons = POKEMONS_FADA;
-  let audioCardAtual = null;
+  const tiposApi = {
+    fada: "fairy", eletrico: "electric", sombrio: "dark", psiquico: "psychic"
+  };
+  const traducao = {
+    normal: "Normal", fire: "Fogo", water: "Água", grass: "Planta",
+    electric: "Elétrico", ice: "Gelo", fighting: "Lutador", poison: "Veneno",
+    ground: "Terrestre", flying: "Voador", psychic: "Psíquico", bug: "Inseto",
+    rock: "Pedra", ghost: "Fantasma", dragon: "Dragão", dark: "Sombrio",
+    steel: "Aço", fairy: "Fada"
+  };
 
-  function sincronizarCardsNoDom() {
-    tipoAtual = obterTipoDaPagina();
-    listaPokemons = LISTAS_POR_TIPO[tipoAtual] || POKEMONS_FADA;
+  const tipo = obterTipoDaPagina();
+  const catalogo = document.getElementById("sec-catalogo");
+  const grade = document.getElementById("grade-cards");
+  const cards = Array.from(grade.querySelectorAll("article"));
+  const quantidade = 6;
+  let todos = [];
+  let restantes = [];
+  let audioAtual = null;
 
-    const secCatalogo = document.getElementById("sec-catalogo");
-    if (secCatalogo) {
-      secCatalogo.dataset.tipo = tipoAtual;
-    }
+  catalogo.dataset.tipo = tipo;
+  const botao = document.createElement("button");
+  botao.type = "button";
+  botao.id = "btn-outros";
+  botao.textContent = "Carregar outros 6 Pokémon";
+  botao.setAttribute("aria-controls", grade.id);
+  const aviso = document.createElement("p");
+  aviso.id = "aviso-catalogo";
+  aviso.setAttribute("role", "status");
+  grade.after(botao, aviso);
 
-    listaPokemons.forEach((pokemon) => {
-      const card =
-        document.querySelector(`#grade-cards article[data-pokemon="${pokemon.slug}"]`) ||
-        Array.from(document.querySelectorAll("#grade-cards article")).find(
-          (art) => art.querySelector("h2")?.textContent.trim().toLowerCase() === pokemon.slug
-        );
-
-      if (!card) return;
-
-      card.dataset.pokemon = pokemon.slug;
-      card.classList.toggle("card-eletrico", tipoAtual === "eletrico");
-      card.classList.toggle("card-fada", tipoAtual === "fada");
-      card.classList.toggle("card-sombrio", tipoAtual === "sombrio");
-      card.classList.toggle("card-psiquico", tipoAtual === "psiquico");
-
-      card.querySelectorAll(".btn-som-card, .btn-detalhes").forEach((btn) => {
-        if (!btn.dataset.pokemon) {
-          btn.dataset.pokemon = pokemon.slug;
-        }
-      });
-    });
+  function nomeFormatado(nome) {
+    return nome.charAt(0).toUpperCase() + nome.slice(1).replaceAll("-", " ");
   }
 
-  async function carregarImagensCards() {
-    for (const pokemon of listaPokemons) {
-      const card =
-        document.querySelector(`#grade-cards article[data-pokemon="${pokemon.slug}"]`) ||
-        Array.from(document.querySelectorAll("#grade-cards article")).find(
-          (art) => art.querySelector("h2")?.textContent.trim().toLowerCase() === pokemon.slug
-        );
+  // Reutiliza os mesmos seis cartões e seus botões.
+  function atualizarCard(card, dados) {
+    const nome = nomeFormatado(dados.name);
+    card.dataset.pokemon = dados.name;
+    card.querySelector("h2").textContent = nome;
+    card.querySelector("p").textContent = "#" + String(dados.id).padStart(3, "0");
+    const imagem = card.querySelector("img");
+    imagem.alt = nome;
+    imagem.src = obterImagemOficial(dados);
 
-      const img = card?.querySelector("img");
-      if (!img) {
-        console.warn(`Card ou <img> não encontrado para: ${pokemon.slug}`);
-        continue;
+    const etiquetas = card.querySelector("div:not(.acoes-card)");
+    etiquetas.replaceChildren();
+    const tipos = dados.types.map(item => traducao[item.type.name] || item.type.name);
+    for (const tipoPokemon of tipos) {
+      const etiqueta = document.createElement("span");
+      etiqueta.textContent = tipoPokemon;
+      etiquetas.append(etiqueta);
+    }
+    card.querySelectorAll("button").forEach(b => b.dataset.pokemon = dados.name);
+    const original = LISTAS_POR_TIPO[tipo].find(p => p.slug === dados.name);
+    const habilidade = dados.abilities?.[0]?.ability?.name;
+    card.dataset.descricao = original?.descricao ||
+      nome + " é do tipo " + tipos.join(" e ") + "." +
+      (habilidade ? " Sua habilidade principal é " + nomeFormatado(habilidade) + "." : "");
+  }
+
+  async function carregarOutros() {
+    if (botao.disabled) return;
+    botao.disabled = true;
+    botao.textContent = "Carregando…";
+    aviso.textContent = "";
+
+    try {
+      const atuais = cards.map(card => card.dataset.pokemon);
+      if (todos.length === 0) {
+        const resposta = await fetch("https://pokeapi.co/api/v2/type/" + tiposApi[tipo]);
+        if (!resposta.ok) throw new Error("Erro ao consultar o tipo");
+        const dados = await resposta.json();
+        // Usa a numeração da Pokédex nacional para evitar formas alternativas repetidas.
+        const principais = dados.pokemon.filter(item => {
+          const id = Number(item.pokemon.url.split("/").filter(Boolean).pop());
+          return id < 10000;
+        });
+        todos = [...new Set(principais.map(item => item.pokemon.name))];
+        restantes = todos.filter(nome => !atuais.includes(nome));
       }
 
+      // Ao acabar a lista, usa primeiro as sobras e evita repetir a tela atual.
+      if (restantes.length < quantidade) {
+        const novoCiclo = todos.filter(nome =>
+          !atuais.includes(nome) && !restantes.includes(nome)
+        );
+        restantes.push(...novoCiclo);
+      }
+      const nomes = restantes.slice(0, quantidade);
+      if (nomes.length < quantidade) throw new Error("Lista insuficiente");
+      const novos = await Promise.all(nomes.map(buscarPokemon));
+      if (novos.some(p => !obterImagemOficial(p))) {
+        throw new Error("Imagem indisponível");
+      }
+
+      audioAtual?.pause();
+      novos.forEach((pokemon, i) => atualizarCard(cards[i], pokemon));
+      restantes.splice(0, quantidade);
+      aviso.textContent = "Novos Pokémon: " + nomes.map(nomeFormatado).join(", ") + ".";
+      if (grade.getBoundingClientRect().top < 0) grade.scrollIntoView();
+    } catch (erro) {
+      console.error(erro);
+      aviso.textContent = "Não foi possível carregar os Pokémon. Tente novamente.";
+    } finally {
+      botao.disabled = false;
+      botao.textContent = "Carregar outros 6 Pokémon";
+    }
+  }
+
+  iniciarDetalhes();
+  cards.forEach(async card => {
+    const inicial = card.dataset.pokemon.toLowerCase();
+    card.dataset.pokemon = inicial;
+    card.classList.add("card-" + tipo);
+    card.dataset.descricao = LISTAS_POR_TIPO[tipo].find(p => p.slug === inicial)?.descricao || "";
+
+    card.querySelector(".btn-detalhes").addEventListener("click", () => {
+      abrirDetalhesPokemon(card.dataset.pokemon, card.dataset.descricao);
+    });
+    card.querySelector(".btn-som-card").addEventListener("click", async () => {
       try {
-        const dados = await buscarPokemon(pokemon.slug);
-        const url = obterImagemOficial(dados);
-
-        if (!url) {
-          console.warn(`Sem imagem oficial na API para: ${pokemon.slug}`);
-          continue;
-        }
-
-        img.loading = "eager";
-        img.src = url;
-        img.alt = `Ilustração oficial de ${pokemon.slug}`;
-      } catch (erro) {
-        console.error(`Erro ao carregar imagem de ${pokemon.slug}:`, erro);
+        const pokemon = await buscarPokemon(card.dataset.pokemon);
+        if (pokemon.name !== card.dataset.pokemon) return;
+        const som = obterUrlSom(pokemon);
+        if (!som) throw new Error("Sem áudio");
+        audioAtual?.pause();
+        audioAtual = new Audio(som);
+        await audioAtual.play();
+      } catch {
+        aviso.textContent = "Som indisponível para este Pokémon.";
       }
+    });
+
+    try {
+      const dados = await buscarPokemon(inicial);
+      if (card.dataset.pokemon === inicial) atualizarCard(card, dados);
+    } catch (erro) {
+      console.error("Erro ao carregar " + inicial, erro);
     }
-  }
-
-  function registrarBotoesSomCard() {
-    document.querySelectorAll(".btn-som-card").forEach((botao) => {
-      botao.addEventListener("click", async () => {
-        const card = botao.closest("article");
-        const slug = (
-          botao.dataset.pokemon ||
-          card?.dataset.pokemon ||
-          card?.querySelector("h2")?.textContent ||
-          ""
-        )
-          .trim()
-          .toLowerCase();
-        if (!slug) return;
-
-        try {
-          const dados = await buscarPokemon(slug);
-          const urlSom = obterUrlSom(dados);
-          if (!urlSom) {
-            console.warn(`Áudio não disponível para ${slug}`);
-            return;
-          }
-
-          if (audioCardAtual) {
-            audioCardAtual.pause();
-            audioCardAtual.currentTime = 0;
-          }
-
-          audioCardAtual = new Audio(urlSom);
-          audioCardAtual.play().catch((erro) => console.error("Erro ao tocar som:", erro));
-        } catch (erro) {
-          console.error(erro);
-        }
-      });
-    });
-  }
-
-  function registrarBotoesDetalhes() {
-    document.querySelectorAll(".btn-detalhes").forEach((botao) => {
-      botao.addEventListener("click", () => {
-        const card = botao.closest("article");
-        const slug = (
-          botao.dataset.pokemon ||
-          card?.dataset.pokemon ||
-          card?.querySelector("h2")?.textContent ||
-          ""
-        )
-          .trim()
-          .toLowerCase();
-
-        const item = listaPokemons.find((p) => p.slug === slug);
-        if (slug) {
-          abrirDetalhesPokemon(slug, item?.descricao || "");
-        }
-      });
-    });
-  }
-
-  function inicializarCatalogo() {
-    sincronizarCardsNoDom();
-    iniciarDetalhes();
-    registrarBotoesSomCard();
-    registrarBotoesDetalhes();
-    carregarImagensCards();
-  }
-
-  if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", inicializarCatalogo);
-  } else {
-    inicializarCatalogo();
-  }
+  });
+  botao.addEventListener("click", carregarOutros);
 })();
