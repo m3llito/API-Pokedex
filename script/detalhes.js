@@ -28,6 +28,10 @@ window.PokePortal = window.PokePortal || {};
     return nome.charAt(0).toUpperCase() + nome.slice(1).replace(/-/g, " ");
   }
 
+  function formatarDecimalPtBr(valorDivididoPorDez) {
+    return valorDivididoPorDez.toFixed(1).replace(".", ",");
+  }
+
   function obterTemaDaPagina() {
     const secCatalogo = document.getElementById("sec-catalogo");
     const tipoAttr = (
@@ -94,6 +98,21 @@ window.PokePortal = window.PokePortal || {};
       badge.textContent = TRADUCAO_TIPOS[type.name] || formatarNome(type.name);
       container.appendChild(badge);
     });
+  }
+
+  function renderizarMedidas(dados) {
+    const medidasEl = document.getElementById("detalhe-medidas");
+    if (!medidasEl) return;
+
+    const alturaTexto = typeof dados?.height === "number" && !Number.isNaN(dados.height)
+      ? `${formatarDecimalPtBr(dados.height / 10)} m`
+      : "-- m";
+
+    const pesoTexto = typeof dados?.weight === "number" && !Number.isNaN(dados.weight)
+      ? `${formatarDecimalPtBr(dados.weight / 10)} kg`
+      : "-- kg";
+
+    medidasEl.textContent = `Altura: ${alturaTexto} | Peso: ${pesoTexto}`;
   }
 
   function renderizarHabilidadesEMovimentos(dados) {
@@ -228,6 +247,7 @@ window.PokePortal = window.PokePortal || {};
       }
 
       renderizarTipos(dados);
+      renderizarMedidas(dados);
 
       const descEl = document.getElementById("detalhe-descricao");
       if (descEl) {
